@@ -54,6 +54,12 @@ Windows:
 #### 8.1 Configurando o Redis
 1. Verifique no arquivo `.env` se a variável `REDIS_URL` está correta.
 
+### 9 Configurando o Idioma Português
+1. Instalar gettext - Comando necessário para rodar o makemessages
+	1. MAC: `brew install gettext`
+	2. Windows: https://docs.djangoproject.com/en/1.8/topics/i18n/translation/#gettext-on-windows
+2. Compilar tradução `python manage.py compilemessages`
+
 ## Execução
 1. `python manage.py runserver`
 
