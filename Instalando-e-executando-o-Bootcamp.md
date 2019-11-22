@@ -1,0 +1,60 @@
+## Instalação
+### 1 Instalar Python
+1. Python versão 3.5 ou superior - https://www.python.org/downloads/release/python-375/
+2. Atualizar o pip `python -m pip install --upgrade pip`
+3. Windows: Resolvendo problema com psycopg2 `pip install psycopg2`
+
+### 2 Instalar Django
+1. Django versão 1.11.x ou superior: `pip install django`
+
+### 3 Clonando repositório
+1. `git clone https://github.com/EncontrosDigitais/bootcamp.git`
+
+### 4 Instalando dependências
+Para ambiente de desenvolvimento:
+1. `pip install -U -r requirements/local.txt`
+
+Para ambiente de produção:
+1. `pip install -U -r requirements/production.txt`
+
+
+### 5 Instalando o Banco de dados
+1. Instalar o Postgres: https://www.postgresql.org/ Não precisa instalar o Stack Builder.
+2. MAC: instalando o postgres como serviço auto inicializável: `brew services start postgresql`
+3. Criar a tabela bootcamp no postgres via linha de comando `CREATE DATABASE bootcamp;` ou se preferir via interface administrativa do postgres.
+
+### 6 Variáveis de ambiente
+1. Duplicar arquivo `.env.example` com nome `.env`
+2. Altere no arquivo `.env` os dados de conexão utilizados na configuração do seu postgres. 
+```
+# PostgreSQL conf
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_PASSWORD=postgres
+POSTGRES_USER=postgres
+POSTGRES_DB=bootcamp
+DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/bootcamp
+```
+
+### 7 Configurar o banco
+1. `python manage.py migrate`
+
+### 8 Instalando o Redis
+O bootcamp utiliza o Redis para o sistema de notificações em WebSocket. Versão mínima é 3.x.
+
+MAC:
+1. Baixar redis: https://redis.io/
+2. Rodar comando `make`
+3. Depois rodar `make test`
+4. Rodar redis `src/redis-server`
+
+Windows:
+1. Redis não é compatível com Windows, é preciso [baixar a versão já compilada](https://github.com/MSOpenTech/redis/releases/download/win-3.2.100/Redis-x64-3.2.100.zip) e abrir o `redis-server.exe`.
+
+#### 8.1 Configurando o Redis
+1. Verifique no arquivo `.env` se a variável `REDIS_URL` está correta.
+
+## Execução
+1. `python manage.py runserver`
+
+Certifique-se que o redis esteja rodando em outro terminal para que as notificações funcionem corretamente.
