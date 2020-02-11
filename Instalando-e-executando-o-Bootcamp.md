@@ -1,24 +1,29 @@
 ## Instalação
+
 ### 1 Instalar Python
 1. Python versão 3.5 ou superior - https://www.python.org/downloads/release/python-375/
 2. Atualizar o pip `python -m pip install --upgrade pip`
 3. Windows: Resolvendo problema com psycopg2 `pip install psycopg2`
 
-### 2 Instalar Django
-1. Django versão 1.11.x ou superior: `pip install django`
-
-### 3 Clonando repositório
+### 2 Clonando repositório
 1. `git clone https://github.com/EncontrosDigitais/bootcamp.git`
 
-### 4 Instalando dependências
+### 3 Instalar o Virtual Env
+1. Instale o `virtualenv` se ainda não estiver instalado `pip install virtualenv``
+2. Crie o ambiente `virtualenv venv_bootcamp`
+3. Acesse o ambiente `source venv_bootcamp/bin/activate`
+
+### 4 Instalar Django
+1. Django versão 1.11.x ou superior: `pip install django`
+
+### 5 Instalando dependências
 Para ambiente de desenvolvimento:
 1. `pip install -U -r requirements/local.txt`
 
 Para ambiente de produção:
 1. `pip install -U -r requirements/production.txt`
 
-
-### 5 Instalando o Banco de dados
+### 6 Instalando o Banco de dados
 1. Instalar o Postgres: https://www.postgresql.org/ Não precisa instalar o Stack Builder.
 2. MAC: instalando o postgres como serviço auto inicializável: `brew services start postgresql`
 3. Criar a tabela bootcamp no postgres via linha de comando `CREATE DATABASE bootcamp;` ou se preferir via interface administrativa do postgres.
@@ -61,6 +66,10 @@ Windows:
 2. Compilar tradução `python manage.py compilemessages`
 
 ## Execução
+Para ambiente de desenvolvimento:
 1. `python manage.py runserver`
+
+Para ambiente de produção:
+1. `python manage.py runserver 0.0.0.0:8000 --settings=config.settings.production`
 
 Certifique-se que o redis esteja rodando em outro terminal para que as notificações funcionem corretamente.
