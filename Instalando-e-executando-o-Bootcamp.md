@@ -9,7 +9,7 @@
 1. `git clone https://github.com/EncontrosDigitais/bootcamp.git`
 
 ### 3 Instalar o Virtual Env
-1. Instale o `virtualenv` se ainda não estiver instalado `pip install virtualenv``
+1. Instale o `virtualenv` se ainda não estiver instalado `pip install virtualenv`
 2. Crie o ambiente `virtualenv venv_bootcamp`
 3. Acesse o ambiente `source venv_bootcamp/bin/activate`
 
@@ -28,7 +28,7 @@ Para ambiente de produção:
 2. MAC: instalando o postgres como serviço auto inicializável: `brew services start postgresql`
 3. Criar a tabela bootcamp no postgres via linha de comando `CREATE DATABASE bootcamp;` ou se preferir via interface administrativa do postgres.
 
-### 6 Variáveis de ambiente
+### 7 Variáveis de ambiente
 1. Duplicar arquivo `.env.example` com nome `.env`
 2. Altere no arquivo `.env` os dados de conexão utilizados na configuração do seu postgres. 
 ```
@@ -41,10 +41,10 @@ POSTGRES_DB=bootcamp
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/bootcamp
 ```
 
-### 7 Configurar o banco
+### 8 Configurar o banco
 1. `python manage.py migrate`
 
-### 8 Instalando o Redis
+### 9 Instalando o Redis
 O bootcamp utiliza o Redis para o sistema de notificações em WebSocket. Versão mínima é 3.x.
 
 MAC:
@@ -56,10 +56,10 @@ MAC:
 Windows:
 1. Redis não é compatível com Windows, é preciso [baixar a versão já compilada](https://github.com/MSOpenTech/redis/releases/download/win-3.2.100/Redis-x64-3.2.100.zip) e abrir o `redis-server.exe`.
 
-#### 8.1 Configurando o Redis
+#### 9.1 Configurando o Redis
 1. Verifique no arquivo `.env` se a variável `REDIS_URL` está correta.
 
-### 9 Configurando o Idioma Português
+### 10 Configurando o Idioma Português
 1. Instalar gettext - Comando necessário para rodar o makemessages
 	1. MAC: `brew install gettext`
 	2. Windows: https://docs.djangoproject.com/en/1.8/topics/i18n/translation/#gettext-on-windows
