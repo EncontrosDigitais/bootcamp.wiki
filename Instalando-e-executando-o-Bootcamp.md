@@ -26,6 +26,8 @@ Para ambiente de desenvolvimento:
 Para ambiente de produção:
 1. `pip install -U -r requirements/production.txt`
 
+No Windows, o diretório requirements está dentro do diretório bootcamp.
+
 ### 6 Instalando o Banco de dados
 1. Instalar o Postgres
     1. Executável: https://www.postgresql.org/ Não precisa instalar o Stack Builder.
