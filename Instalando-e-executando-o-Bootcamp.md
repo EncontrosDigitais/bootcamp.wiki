@@ -6,12 +6,15 @@
 3. Windows: Resolvendo problema com psycopg2 `pip install psycopg2`
 
 ### 2 Clonando repositório
-1. `git clone https://github.com/EncontrosDigitais/bootcamp.git`
+1. Garanta que você está numa pasta não administrativa do seu sistema operacional
+2. `git clone https://github.com/EncontrosDigitais/bootcamp.git`
 
 ### 3 Instalar o Virtual Env
 1. Instale o `virtualenv` se ainda não estiver instalado `pip install virtualenv`
 2. Crie o ambiente `virtualenv venv_bootcamp`
-3. Acesse o ambiente `source venv_bootcamp/bin/activate`
+3. Acesse o ambiente
+    1. Linux/Mac: `source venv_bootcamp/bin/activate`
+    2. Windows: `venv_bootcamp/bin/activate.bat` ou `venv_bootcamp/bin/activate.ps1`
 
 ### 4 Instalar Django
 1. Django versão 1.11.x ou superior: `pip install django`
@@ -24,8 +27,10 @@ Para ambiente de produção:
 1. `pip install -U -r requirements/production.txt`
 
 ### 6 Instalando o Banco de dados
-1. Instalar o Postgres: https://www.postgresql.org/ Não precisa instalar o Stack Builder.
-2. MAC: instalando o postgres como serviço auto inicializável: `brew services start postgresql`
+1. Instalar o Postgres
+    1. Executável: https://www.postgresql.org/ Não precisa instalar o Stack Builder.
+    2. Linux: `sudo apt install postgresql postgresql-contrib`
+2. MAC (Opcional): instalando o postgres como serviço auto inicializável: `brew services start postgresql`
 3. Criar a tabela bootcamp no postgres via linha de comando `CREATE DATABASE bootcamp;` ou se preferir via interface administrativa do postgres.
 
 ### 7 Variáveis de ambiente
