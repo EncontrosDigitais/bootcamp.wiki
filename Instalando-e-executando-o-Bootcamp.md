@@ -14,7 +14,7 @@
 2. Crie o ambiente `virtualenv venv_bootcamp`
 3. Acesse o ambiente
     1. Linux/Mac: `source venv_bootcamp/bin/activate`
-    2. Windows: `venv_bootcamp/bin/activate.bat` ou `venv_bootcamp/bin/activate.ps1`
+    2. Windows: `venv_bootcamp/Scripts/activate.bat` ou `venv_bootcamp/Scripts/activate.ps1`
 
 ### 4 Instalar Django
 1. Django versão 1.11.x ou superior: `pip install django`
